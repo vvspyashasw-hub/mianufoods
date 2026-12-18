@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIANU FOODS - Homemade Pickles & Podis | FSSAI Certified</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--green:#0B3D2E;--gold:#E6D8A0;--cream:#FFF9EC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--green);padding-bottom:20px;font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,'Playfair Display',serif}
+header{margin:10px 10px 0;position:sticky;top:10px;z-index:10}
+.header-box{background:var(--green);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-wrap img{width:55px;height:auto}
+.logo-wrap h1{color:var(--gold);font-size:30px;line-height:32px;letter-spacing:1.5px;font-weight:800}
+.logo-wrap h1 span{font-size:16px;letter-spacing:5px}
+.logo-wrap p{color:#fff;font-size:11px;letter-spacing:.5px;margin-top:2px}
+.header-box .icons{font-size:20px;cursor:pointer;color:#fff}
+.top-title{text-align:center;padding:14px 12px 0}
+.top-title h2{color:var(--green);font-size:22px;font-weight:600}
+.top-title p{font-size:12px;margin-top:5px;color:#555}
+.top-title h3{color:var(--green);margin-top:10px;letter-spacing:1px;font-size:13px;font-style:italic}
+.section-title{text-align:center;color:var(--green);font-size:21px;margin:18px 0 8px;font-weight:600}
+.badges{display:flex;justify-content:flex-start;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0;padding:4px 8px;font-size:10px;color:#555;scrollbar-width:none;-ms-overflow-style:none}
+.badges::-webkit-scrollbar{display:none}
+.badges span{background:#fff;border:1px solid var(--gold);padding:5px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:16px;max-width:1100px;margin:auto}
+.card{background:#FFFDF5;border:1.5px solid var(--gold);border-radius:14px;overflow:hidden;padding:12px;text-align:center;position:relative}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+.best{position:absolute;top:18px;left:18px;background:var(--gold);color:var(--green);font-size:9px;font-weight:bold;padding:4px 6px;border-radius:5px;line-height:12px}
+.card h3{color:var(--green);font-size:16px;margin-top:8px;font-weight:700;line-height:19px;min-height:38px}
+.card .sub{color:#888;font-size:11px;margin-top:2px}
+.handmade{display:inline-block;background:var(--cream);color:#8A6D1B;font-size:10px;font-weight:bold;padding:3px 10px;border-radius:20px;margin:6px 0;border:1px solid var(--gold)}
+.sizes{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.sizes button{background:#fff;border:1.5px solid var(--gold);color:var(--green);padding:8px 3px;border-radius:7px;font-weight:700;font-size:11px;cursor:pointer;flex:1;line-height:15px}
+.sizes button.sel{background:var(--green);color:var(--gold);border-color:var(--green)}
+.garlic{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.garlic button{border:1.5px solid var(--gold);background:#fff;padding:8px 3px;border-radius:7px;color:var(--green);font-weight:700;font-size:11px;cursor:pointer;flex:1}
+.garlic button.sel{background:var(--green);color:var(--gold);border-color:var(--green)}
+.btn-add{background:var(--green);color:var(--gold);border:none;padding:10px;width:100%;border-radius:18px;font-weight:bold;cursor:pointer;font-size:13px;margin-top:4px}
+.btn-buy{background:var(--gold);color:var(--green);border:none;padding:10px;width:100%;border-radius:18px;font-weight:bold;cursor:pointer;font-size:13px;margin-top:7px}
+.qty-box{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--green);border-radius:18px;padding:8px;margin-top:4px}
+.qty-box button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gold);color:var(--green);font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+.qty-box span{color:var(--gold);font-weight:800;font-size:16px;min-width:20px}
+footer{background:var(--green);color:#fff;text-align:center;padding:16px 12px;font-size:11px;line-height:19px;margin-top:18px;border-radius:18px 18px 0 0;border-top:2px solid var(--gold)}
+.fssai-footer{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:10px;padding:10px 12px;margin:12px auto 0;max-width:380px;text-align:left}
+.fssai-footer img{width:72px;height:auto;background:#fff;border-radius:6px}
+.fssai-footer b{color:var(--green);font-size:13px;display:block}
+.fssai-footer span{color:#555;font-size:13px;display:block;margin-top:1px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#FFFDF5;width:100%;max-width:580px;border-radius:20px 20px 0 0;padding:16px;max-height:88vh;overflow:auto}
+.sheet h2{color:var(--green);text-align:center;font-size:20px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #eee;font-size:13px;align-items:center}
+.total{font-weight:bold;font-size:18px;color:var(--green);text-align:right}
+.btn-green{background:var(--green);color:var(--gold);border:none;padding:13px;width:100%;border-radius:28px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px}
+.btn-gold{background:var(--gold);color:var(--green);border:none;padding:13px;width:100%;border-radius:28px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px}
+.btn-close{background:#f5f5f5;color:#555;border:none;padding:11px;width:100%;border-radius:28px;font-weight:bold;font-size:14px;cursor:pointer;margin-top:10px}
+select,input{width:100%;padding:10px;margin:6px 0;border:1px solid var(--gold);border-radius:8px;font-size:13px}
+.pay-box{background:var(--green);color:var(--gold);text-align:center;padding:14px;border-radius:12px;margin:10px 0}
+.pay-box h3{font-size:30px;color:var(--gold)} .pay-box p{font-size:11px;color:var(--gold);margin-top:3px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.pay-opt{border:1px solid var(--gold);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px;cursor:pointer;background:#fff;font-weight:600;font-size:14px;color:var(--green)}
+.pay-opt span{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.g{background:#4285F4} .pe{background:#5f259f} .pt{background:#00b9f1} .up{background:var(--green)}
+.qr-box{border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+.qr-box img{width:180px;height:180px}
+.upi-box{border:1px dashed var(--gold);border-radius:10px;padding:11px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.upi-box b{color:var(--green);font-size:18px} .copy-btn{background:var(--gold);color:var(--green);border:none;padding:7px 12px;border-radius:18px;font-weight:bold;cursor:pointer}
+.cart-qty{display:flex;align-items:center;gap:8px}
+.cart-qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:800;cursor:pointer}
+.cart-qty span{font-weight:800;min-width:16px;text-align:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1FA637;color:#fff;padding:11px 20px;border-radius:25px;display:none;z-index:999;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr);gap:26px;padding:24px} .card img{height:160px} .logo-wrap h1{font-size:38px;line-height:40px} .logo-wrap img{width:68px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:10px} .logo-wrap h1{font-size:26px;line-height:28px} .logo-wrap img{width:48px} .top-title h2{font-size:19px}}
+</style></head>
+<body>
+<header><div class="header-box"><div class="logo-wrap"><img src="leaf.png" alt="Leaf"><div><h1>MIANU<br><span>FOODS</span></h1><p>Homemade Pickles & Podis</p></div></div><div class="icons">🔍 <span onclick="openCart()">🛍️ <b id="cartCountTop" style="background:var(--gold);color:var(--green);padding:3px 8px;border-radius:50%;font-size:13px">0</b></span> 👤</div></div></header>
+<div class="top-title"><h2>Authentic Homemade Pickles & Podis</h2><p>Handcrafted • No Preservatives • 100% Natural</p><h3>Har Barni Main Maa Ka Pyaar • Homemade Pickles Made with Love</h3><div class="badges"><span>✅ FSSAI Certified</span><span>✅ 100% Homemade</span><span>✅ Free Delivery Above ₹999</span><span>✅ Payment First - No COD</span><span>✅ UPI ID: 311988@ybl</span></div></div>
+<h2 class="section-title">🥗 PICKLES</h2><div class="grid" id="pickleGrid"></div>
+<h2 class="section-title">🌶️ PODIS (SPICE POWDERS)</h2><div class="grid" id="podiGrid"></div>
+<footer>MIANU FOODS • 100% Homemade • First Quality Ingredients<br>Free Delivery Above ₹999 • FIRST5 - 5% OFF • COMBO - Any 2 Pickles = 100g Podi FREE<br>WhatsApp: 9985970338 • UPI ID: 311988@ybl • Terms & Conditions Apply<br>Delivery: AP+TS 2-4 Days | South 3-5 Days | Others 4-7 Days
+<div class="fssai-footer"><img src="fssai.png" alt="FSSAI Logo"><div><b>FSSAI Certified</b><span>FSSAI Reg No: 20126132003597</span></div></div>
+</footer>
+<div class="overlay" id="cartOverlay"><div class="sheet">
+<h2>🛍️ Your Cart (<span id="cartCountSheet">0</span> items)</h2><div id="cartItems" style="margin-top:10px"></div>
+<label>Your Name</label><input id="cName" placeholder="Full Name">
+<label>Phone</label><input id="cPhone" placeholder="10-digit Mobile">
+<label>Select State</label><select id="cState" onchange="calc()"><option value="AP">Andhra Pradesh / Telangana - 2-4 Days</option><option value="SOUTH">Karnataka / TN / Kerala - 3-5 Days</option><option value="MID">Maharashtra / Gujarat / Delhi / MP / Odisha - 4-6 Days</option><option value="REST">Other States - 5-7 Days</option></select>
+<label>Full Address + Pincode</label><input id="cAddr" placeholder="House No, Street, Area, Pincode">
+<label>Offer Code</label><input id="offerCode" placeholder="FIRST5" onchange="calc()">
+<div class="row"><span>Product Total</span><span id="subT">₹0</span></div>
+<div class="row"><span>Delivery Charges</span><span id="delT">₹0</span></div>
+<div class="row"><span>Discount</span><span id="offT">₹0</span></div>
+<div class="total">Total: <span id="grandT">₹0</span></div>
+<p style="font-size:11px;color:green">Order ID: <b id="oidCart">MIANU-1024</b> • FSSAI Reg No: 20126132003597 • Terms & Conditions Apply</p>
+<button class="btn-green" onclick="orderWhatsApp()">🟢 Order on WhatsApp</button>
+<button class="btn-gold" onclick="payWithRazorpay()">💰 Pay Now - GPay / PhonePe / Card</button>
+<button class="btn-close" onclick="closeAll()">Close</button>
+<p style="font-size:11px;color:#777;margin-top:8px;text-align:center">Payment Number: 9985970338 | If payment fails, pay to 9985970338 and send screenshot on WhatsApp.</p>
+</div></div>
+<div class="overlay" id="payOverlay"><div class="sheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="text-align:left">Complete Your Payment</h2><button onclick="closeAll()" style="border:none;background:#f5f5f5;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer">✕</button></div>
+<div class="pay-box"><p>AMOUNT TO PAY</p><h3 id="payAmount">₹0</h3><p id="payRef">Order Ref: MF728721 • Pay to MIANU FOODS</p></div>
+<h3 style="color:#0B3D2E;margin:10px 0;font-size:16px">1. PAY WITH A UPI APP</h3>
+<div class="pay-grid">
+<div class="pay-opt" onclick="payApp('gpay')"><span class="g">G</span>Google Pay</div>
+<div class="pay-opt" onclick="payApp('phonepe')"><span class="pe">Pe</span>PhonePe</div>
+<div class="pay-opt" onclick="payApp('paytm')"><span class="pt">P</span>Paytm</div>
+<div class="pay-opt" onclick="payApp('any')"><span class="up">UPI</span>Other UPI App</div>
+</div>
+<p style="font-size:11px;color:#888">Click any app - Your phone's installed payment apps will open. Pay there.</p>
+<h3 style="color:#0B3D2E;margin:12px 0;font-size:16px">2. SCAN QR CODE</h3>
+<div class="qr-box"><img id="qrImg" src="" alt="QR"><p style="font-size:11px;color:#888;margin-top:6px">Paying on this phone? Save the QR code, then open Google Pay / PhonePe / Paytm → Scan QR → pick it from your gallery.</p><button class="copy-btn" style="margin-top:8px" onclick="saveQR()">⬇️ Save QR Code</button></div>
+<h3 style="color:#0B3D2E;margin:12px 0;font-size:16px">3. PAY TO UPI ID</h3>
+<div class="upi-box"><b>311988@ybl</b><button class="copy-btn" onclick="copyUPI()">📋 Copy</button></div>
+<p style="font-size:12px;color:#888">Open any UPI app → Pay to UPI ID → paste the ID → enter <b id="payAmtText">₹0</b>.</p>
+<button class="btn-green" onclick="paidWhatsApp()">✅ I've Paid - Send Screenshot on WhatsApp</button>
+<p style="font-size:11px;color:#888;margin-top:10px;line-height:17px">Terms & Conditions Apply: Only Prepaid. No COD. Payment First, Then Order Confirm. Once dispatched, no cancel. Damage - Photo within 24 hours. Please send payment screenshot on WhatsApp after paying.</p>
+</div></div>
+<div id="toast">Added to Cart</div>
+<script>
+let OWNER_EMAIL = "mianufoods@gmail.com";
+let OWNER_WHATSAPP = "919985970338";
+function fmtW(w){return w==1000?'1kg':w+'g';}
+let products=[
+{name:"Teluguvari Avakaya Pachadi",sub:"Mango Pickle",cat:"pickles",best:true,garlic:true,img:"AVAKAYA pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Magaya Pachadi",sub:"Grated Mango Pickle",cat:"pickles",best:true,garlic:true,img:"Magaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Gongura Pachadi",sub:"Sorrel Leaves Pickle",cat:"pickles",best:true,garlic:true,img:"Gongura pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Tomato Pachadi",sub:"Tomato Pickle",cat:"pickles",best:true,garlic:true,img:"Tomato pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Tomato Mamidikaya Pachadi",sub:"Tomato + Mango",cat:"pickles",best:false,garlic:true,img:"Tomato Mamidikaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Mamidikaya Turumu Pachadi",sub:"Grated Mango",cat:"pickles",best:false,garlic:true,img:"Mamidikaya Turumu pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Cauliflower Avakaya Pachadi",sub:"Cauliflower Pickle",cat:"pickles",best:true,garlic:true,img:"Cauliflower Avakaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Dosa Avakaya Pachadi",sub:"Cucumber Pickle",cat:"pickles",best:true,garlic:true,img:"Dosa Avakaya pachadi.jpg",prices:{250:160,500:330,1000:649}},
+{name:"Usiri Avakaya Pachadi",sub:"Amla Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Usiri Avakaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Pandumirchi Pachadi",sub:"Ripe Chilli Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Pandumirchi pachadi.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Karivepaku Karam Podi",sub:"Curry Leaves Powder",cat:"podis",best:true,garlic:false,img:"Karivepaku Karam Podi.jpg",prices:{250:150,500:280,1000:520}},
+{name:"Munagaku Podi",sub:"Moringa Powder",cat:"podis",best:true,garlic:false,img:"Munagaku Podi.jpg",prices:{250:160,500:290,1000:540}},
+{name:"Kandi Podi",sub:"Toor Dal Powder",cat:"podis",best:true,garlic:false,img:"Kandi Podi.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Vellulli Karam Podi",sub:"Garlic Powder",cat:"podis",best:true,garlic:false,img:"Vellulli Karam Podi.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Nuvvula Podi",sub:"Sesame Powder",cat:"podis",best:false,garlic:false,img:"Nuvvula Podi.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Pesarapappu Podi",sub:"Moong Dal Powder",cat:"podis",best:false,garlic:false,img:"Pesarapappu Podi.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Putnala Karam Podi",sub:"Roasted Gram Powder",cat:"podis",best:false,garlic:false,img:"Putnala Karam Podi.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Palli Putnalu Endukobbari Instant Chutney",sub:"Peanut + Dry Coconut",cat:"podis",best:false,garlic:false,img:"Palli Putnalu Endukobbari Instant Chutney.jpg",prices:{250:170,500:320,1000:620}},
+];
+let cart=[];let orderNum=1024;let selected={};let selectedGarlic={};let orderRef='MF'+Math.floor(100000+Math.random()*900000);
+function showToast(msg){let t=document.getElementById('toast');t.innerText=msg||'Added to Cart';t.style.display='block';setTimeout(()=>t.style.display='none',2000);}
+function getKey(i,w,g){return i+'|'+w+'|'+g;}
+function getQtyForProduct(i){let w=selected[i]||500;let g=products[i].garlic?(selectedGarlic[i]||'With Garlic'):'';let f=cart.find(c=>c.key===getKey(i,w,g));return f?f.qty:0;}
+function updateCartCount(){let totalQty=cart.reduce((a,c)=>a+c.qty,0);document.getElementById('cartCountTop').innerText=totalQty;let s=document.getElementById('cartCountSheet');if(s)s.innerText=totalQty;}
+function renderGrids(){
+document.getElementById('pickleGrid').innerHTML=products.filter(p=>p.cat=='pickles').map(p=>cardHTML(p,products.indexOf(p))).join('');
+document.getElementById('podiGrid').innerHTML=products.filter(p=>p.cat=='podis').map(p=>cardHTML(p,products.indexOf(p))).join('');
+}
+function cardHTML(p,i){let keys=Object.keys(p.prices);let btns=keys.map(w=>`<button data-w="${w}" class="${(selected[i]||500)==w?'sel':''}" onclick="selSize(${i},${w},this)">${fmtW(w)}<br>₹${p.prices[w]}</button>`).join('');let garlicHTML=p.garlic?`<div class="garlic"><button class="${(selectedGarlic[i]||'With Garlic')=='With Garlic'?'sel':''}" onclick="selGarlic(${i},'With Garlic',this)">🧄 With Garlic</button><button class="${(selectedGarlic[i]||'')=='Without Garlic'?'sel':''}" onclick="selGarlic(${i},'Without Garlic',this)">Without Garlic</button></div>`:'';
+let q=getQtyForProduct(i);
+let action=q===0?`<button class="btn-add" onclick="addToCart(${i},false)">🛒 Add to Cart</button>`:`<div class="qty-box"><button onclick="changeProductQty(${i},-1)">-</button><span>${q}</span><button onclick="changeProductQty(${i},1)">+</button></div>`;
+return `<div class="card">${p.best?'<span class="best">BEST SELLER</span>':''}<img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><p class="sub">${p.sub}</p><span class="handmade">Handmade</span><div class="sizes">${btns}</div>${garlicHTML}${action}<button class="btn-buy" onclick="buyNow(${i})">🌶️ Buy Now</button></div>`;}
+function selSize(i,w,el){selected[i]=w;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');renderGrids();}
+function selGarlic(i,val,el){selectedGarlic[i]=val;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');renderGrids();}
+function addToCart(i,goCart){let w=selected[i]||500;let g=products[i].garlic?(selectedGarlic[i]||'With Garlic'):'';let key=getKey(i,w,g);let ex=cart.find(c=>c.key===key);if(ex)ex.qty++;else cart.push({key:key,name:products[i].name,img:products[i].img,weight:w,price:products[i].prices[w],garlic:g,qty:1});updateCartCount();calc();renderGrids();showToast(products[i].name+' '+fmtW(w)+' Added to Cart');if(goCart)openCart();}
+function changeProductQty(i,d){let w=selected[i]||500;let g=products[i].garlic?(selectedGarlic[i]||'With Garlic'):'';let key=getKey(i,w,g);let ex=cart.find(c=>c.key===key);if(!ex){if(d>0)addToCart(i,false);return;}ex.qty+=d;if(ex.qty<=0)cart=cart.filter(c=>c.key!==key);updateCartCount();calc();renderGrids();}
+function changeCartQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);updateCartCount();calc();renderGrids();}
+function buyNow(i){addToCart(i,true);}
+function calc(){let sub=cart.reduce((a,c)=>a+(c.price*c.qty),0);let state=document.getElementById('cState').value;let del=0;if(sub==0)del=0;else if(sub>=999)del=0;else if(state=='AP')del=79;else if(state=='SOUTH')del=89;else del=99;let off=0;let code=document.getElementById('offerCode').value.trim().toUpperCase();if(code=='FIRST5'&&sub>0)off=Math.round(sub*0.05);let total=sub+del-off;document.getElementById('subT').innerText='₹'+sub;document.getElementById('delT').innerText=del==0?(sub>=999?'FREE':'₹0'):'₹'+del;document.getElementById('offT').innerText='-₹'+off;document.getElementById('grandT').innerText='₹'+total;document.getElementById('oidCart').innerText='MIANU-'+orderNum;document.getElementById('cartItems').innerHTML=cart.length?cart.map((c,idx)=>`<div class="row"><span>${idx+1}. ${c.name} - ${fmtW(c.weight)} ${c.garlic?'- '+c.garlic:''}<br>₹${c.price} each</span><span style="display:flex;align-items:center;gap:8px"><div class="cart-qty"><button onclick="changeCartQty(${idx},-1)">-</button><span>${c.qty}</span><button onclick="changeCartQty(${idx},1)">+</button></div><b>₹${c.price*c.qty}</b></span></div>`).join(''):'<p>Cart empty. Add product first.</p>';return {sub,del,off,total};}
+function openCart(){calc();updateCartCount();document.getElementById('cartOverlay').classList.add('open');}
+function openPayment(){let c=calc();if(!cart.length){showToast('Cart Empty');return;}let name=document.getElementById('cName').value.trim();let phone=document.getElementById('cPhone').value.trim();let addr=document.getElementById('cAddr').value.trim();if(!name||!phone||!addr){showToast('Please fill Name, Phone, Address first');return;}document.getElementById('cartOverlay').classList.remove('open');document.getElementById('payOverlay').classList.add('open');document.getElementById('payAmount').innerText='₹'+c.total;document.getElementById('payAmtText').innerText='₹'+c.total;document.getElementById('payRef').innerText='Order Ref: '+orderRef+' • Pay to MIANU FOODS';let upi='upi://pay?pa=311988@ybl&pn=MIANU%20FOODS&am='+c.total+'&cu=INR&tn='+orderRef;document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(upi);}
+function closeAll(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('payOverlay').classList.remove('open');}
+function copyUPI(){navigator.clipboard.writeText('311988@ybl');showToast('UPI ID Copied: 311988@ybl');}
+function saveQR(){let a=document.createElement('a');a.href=document.getElementById('qrImg').src;a.download='MianuFoods-QR.png';a.click();showToast('QR Saved! Open GPay / PhonePe / Paytm to Scan');}
+function payApp(type){let t=calc().total;if(t==0){showToast('Cart Empty');return;}let base='pa=311988@ybl&pn=MIANU%20FOODS&am='+t+'&cu=INR&tn='+orderRef;if(type=='gpay')window.location.href='tez://upi/pay?'+base;else if(type=='phonepe')window.location.href='phonepe://pay?'+base;else if(type=='paytm')window.location.href='paytmmp://pay?'+base;else window.location.href='upi://pay?'+base;}
+function orderWhatsApp(){let c=calc();if(!cart.length){showToast('Cart Empty');return;}let name=document.getElementById('cName').value.trim();let phone=document.getElementById('cPhone').value.trim();let addr=document.getElementById('cAddr').value.trim();let state=document.getElementById('cState').value;let msg='Hi MIANU FOODS! New Order\n\nOrder ID: MIANU-'+orderNum+'\nOrder Ref: '+orderRef+'\n\n'+cart.map(x=>x.name+' '+fmtW(x.weight)+' '+(x.garlic?x.garlic:'')+' - Rs'+(x.price*x.qty)).join('\n')+'\n\nProduct Total: Rs'+c.sub+'\nDelivery: Rs'+c.del+'\nDiscount: -Rs'+c.off+'\nTotal: Rs'+c.total+'\n\nName: '+name+'\nPhone: '+phone+'\nState: '+state+'\nAddress: '+addr+'\n\nFSSAI Reg No: 20126132003597\n----------------------';window.open('https://wa.me/919985970338?text='+encodeURIComponent(msg),'_blank');}
+function paidWhatsApp(){let c=calc();let msg='Hi MIANU FOODS! New Order\n\nOrder ID: MIANU-'+orderNum+'\nOrder Ref: '+orderRef+'\n\n'+cart.map(x=>x.name+' '+fmtW(x.weight)+' '+(x.garlic?x.garlic:'')+' - Rs'+(x.price*x.qty)).join('\n')+'\n\nProduct Total: Rs'+c.sub+'\nDelivery: Rs'+c.del+'\nDiscount: -Rs'+c.off+'\nTotal: Rs'+c.total+'\n\nName: '+document.getElementById('cName').value+'\nPhone: '+document.getElementById('cPhone').value+'\nState: '+document.getElementById('cState').value+'\nAddress: '+document.getElementById('cAddr').value+'\n\nFSSAI Reg No: 20126132003597\n----------------------\n\nPayment: PAID via GPay/PhonePe. I am sending screenshot.';window.open('https://wa.me/919985970338?text='+encodeURIComponent(msg),'_blank');}
+function sendOrderAutomatically(paymentId, c){
+  let name = document.getElementById('cName').value;
+  let phone = document.getElementById('cPhone').value;
+  let addr = document.getElementById('cAddr').value;
+  let itemsText = cart.map(x=>x.name+' '+fmtW(x.weight)+' '+(x.garlic?x.garlic:'')+' - Rs'+(x.price*x.qty)).join('\n');
+  let fullMsg = 'NEW ORDER - MIANU FOODS\n\nOrder ID: MIANU-'+orderNum+'\nOrder Ref: '+orderRef+'\nPayment ID: '+paymentId+'\n\n'+itemsText+'\n\nProduct Total: Rs'+c.sub+'\nDelivery: Rs'+c.del+'\nDiscount: -Rs'+c.off+'\nTotal: Rs'+c.total+'\n\nName: '+name+'\nPhone: '+phone+'\nState: '+document.getElementById('cState').value+'\nAddress: '+addr;
+  fetch('https://formsubmit.co/ajax/'+OWNER_EMAIL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({subject:'NEW ORDER Rs'+c.total+' - MIANU FOODS', message: fullMsg})}).catch(()=>{});
+  let allOrders = JSON.parse(localStorage.getItem('mianu_orders')||'[]');
+  allOrders.push({date: new Date().toLocaleString(), name:name, phone:phone, address:addr, items:itemsText, total:c.total, payment_id:paymentId, ref:orderRef});
+  localStorage.setItem('mianu_orders', JSON.stringify(allOrders));
+}
+function payWithRazorpay(){
+  let c = calc();
+  if(!cart.length){ showToast('Cart Empty'); return; }
+  let name = document.getElementById('cName').value.trim();
+  let phone = document.getElementById('cPhone').value.trim();
+  let addr = document.getElementById('cAddr').value.trim();
+  if(!name || !phone || !addr){ showToast('Please fill Name, Phone, Address first'); openCart(); return; }
+  var options = {
+    "key": "rzp_live_UCZuVvR38BJo1e",
+    "amount": c.total * 100,
+    "currency": "INR",
+    "name": "MIANU FOODS",
+    "description": "Order " + orderRef,
+    "prefill": { "name": name, "contact": phone },
+    "notes": { "address": addr, "order_ref": orderRef },
+    "theme": { "color": "#0B3D2E" },
+    "handler": function(response){
+      sendOrderAutomatically(response.razorpay_payment_id, c);
+      paidWhatsApp();
+      showToast('Payment Success! Order Confirmed');
+      cart = []; updateCartCount(); calc(); renderGrids();
+    },
+    "modal": { "ondismiss": function(){ showToast('Payment Cancelled'); } }
+  };
+  var rzp = new Razorpay(options);
+  rzp.open();
+}
+renderGrids();updateCartCount();calc();
+</script>
+</body>
+</html>
