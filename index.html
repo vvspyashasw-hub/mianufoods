@@ -75,12 +75,12 @@ select,input{width:100%;padding:10px;margin:6px 0;border:1px solid var(--gold);b
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:10px} .logo-wrap h1{font-size:26px;line-height:28px} .logo-wrap img{width:48px} .top-title h2{font-size:19px}}
 </style></head>
 <body>
-<header><div class="header-box"><div class="logo-wrap"><img src="leaf.png" alt="Leaf"><div><h1>MIANU<br><span>FOODS</span></h1><p>Homemade Pickles & Podis</p></div></div><div class="icons">🔍 <span onclick="openCart()">🛍️ <b id="cartCountTop" style="background:var(--gold);color:var(--green);padding:3px 8px;border-radius:50%;font-size:13px">0</b></span> 👤</div></div></header>
+<header><div class="header-box"><div class="logo-wrap"><img src="leaf.png.jpg" alt="Leaf"><div><h1>MIANU<br><span>FOODS</span></h1><p>Homemade Pickles & Podis</p></div></div><div class="icons">🔍 <span onclick="openCart()">🛍️ <b id="cartCountTop" style="background:var(--gold);color:var(--green);padding:3px 8px;border-radius:50%;font-size:13px">0</b></span> 👤</div></div></header>
 <div class="top-title"><h2>Authentic Homemade Pickles & Podis</h2><p>Handcrafted • No Preservatives • 100% Natural</p><h3>Har Barni Main Maa Ka Pyaar • Homemade Pickles Made with Love</h3><div class="badges"><span>✅ FSSAI Certified</span><span>✅ 100% Homemade</span><span>✅ Free Delivery Above ₹999</span><span>✅ Payment First - No COD</span><span>✅ UPI ID: 311988@ybl</span></div></div>
 <h2 class="section-title">🥗 PICKLES</h2><div class="grid" id="pickleGrid"></div>
 <h2 class="section-title">🌶️ PODIS (SPICE POWDERS)</h2><div class="grid" id="podiGrid"></div>
 <footer>MIANU FOODS • 100% Homemade • First Quality Ingredients<br>Free Delivery Above ₹999 • FIRST5 - 5% OFF • COMBO - Any 2 Pickles = 100g Podi FREE<br>WhatsApp: 9985970338 • UPI ID: 311988@ybl • Terms & Conditions Apply<br>Delivery: AP+TS 2-4 Days | South 3-5 Days | Others 4-7 Days
-<div class="fssai-footer"><img src="fssai.png" alt="FSSAI Logo"><div><b>FSSAI Certified</b><span>FSSAI Reg No: 20126132003597</span></div></div>
+<div class="fssai-footer"><img src="fssai.png.jpg" alt="FSSAI Logo"><div><b>FSSAI Certified</b><span>FSSAI Reg No: 20126132003597</span></div></div>
 </footer>
 <div class="overlay" id="cartOverlay"><div class="sheet">
 <h2>🛍️ Your Cart (<span id="cartCountSheet">0</span> items)</h2><div id="cartItems" style="margin-top:10px"></div>
@@ -124,24 +124,24 @@ let OWNER_EMAIL = "mianufoods@gmail.com";
 let OWNER_WHATSAPP = "919985970338";
 function fmtW(w){return w==1000?'1kg':w+'g';}
 let products=[
-{name:"Teluguvari Avakaya Pachadi",sub:"Mango Pickle",cat:"pickles",best:true,garlic:true,img:"AVAKAYA pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Magaya Pachadi",sub:"Grated Mango Pickle",cat:"pickles",best:true,garlic:true,img:"Magaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Gongura Pachadi",sub:"Sorrel Leaves Pickle",cat:"pickles",best:true,garlic:true,img:"Gongura pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Tomato Pachadi",sub:"Tomato Pickle",cat:"pickles",best:true,garlic:true,img:"Tomato pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Tomato Mamidikaya Pachadi",sub:"Tomato + Mango",cat:"pickles",best:false,garlic:true,img:"Tomato Mamidikaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Mamidikaya Turumu Pachadi",sub:"Grated Mango",cat:"pickles",best:false,garlic:true,img:"Mamidikaya Turumu pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Cauliflower Avakaya Pachadi",sub:"Cauliflower Pickle",cat:"pickles",best:true,garlic:true,img:"Cauliflower Avakaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Dosa Avakaya Pachadi",sub:"Cucumber Pickle",cat:"pickles",best:true,garlic:true,img:"Dosa Avakaya pachadi.jpg",prices:{250:160,500:330,1000:649}},
-{name:"Usiri Avakaya Pachadi",sub:"Amla Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Usiri Avakaya pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Pandumirchi Pachadi",sub:"Ripe Chilli Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Pandumirchi pachadi.jpg",prices:{250:190,500:360,1000:699}},
-{name:"Karivepaku Karam Podi",sub:"Curry Leaves Powder",cat:"podis",best:true,garlic:false,img:"Karivepaku Karam Podi.jpg",prices:{250:150,500:280,1000:520}},
-{name:"Munagaku Podi",sub:"Moringa Powder",cat:"podis",best:true,garlic:false,img:"Munagaku Podi.jpg",prices:{250:160,500:290,1000:540}},
-{name:"Kandi Podi",sub:"Toor Dal Powder",cat:"podis",best:true,garlic:false,img:"Kandi Podi.jpg",prices:{250:170,500:320,1000:620}},
-{name:"Vellulli Karam Podi",sub:"Garlic Powder",cat:"podis",best:true,garlic:false,img:"Vellulli Karam Podi.jpg",prices:{250:170,500:320,1000:620}},
-{name:"Nuvvula Podi",sub:"Sesame Powder",cat:"podis",best:false,garlic:false,img:"Nuvvula Podi.jpg",prices:{250:170,500:320,1000:620}},
-{name:"Pesarapappu Podi",sub:"Moong Dal Powder",cat:"podis",best:false,garlic:false,img:"Pesarapappu Podi.jpg",prices:{250:170,500:320,1000:620}},
-{name:"Putnala Karam Podi",sub:"Roasted Gram Powder",cat:"podis",best:false,garlic:false,img:"Putnala Karam Podi.jpg",prices:{250:170,500:320,1000:620}},
-{name:"Palli Putnalu Endukobbari Instant Chutney",sub:"Peanut + Dry Coconut",cat:"podis",best:false,garlic:false,img:"Palli Putnalu Endukobbari Instant Chutney.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Teluguvari Avakaya Pachadi",sub:"Mango Pickle",cat:"pickles",best:true,garlic:true,img:"TELUGUVARI AVAKAYA pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Magaya Pachadi",sub:"Grated Mango Pickle",cat:"pickles",best:true,garlic:true,img:"Magaya Pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Gongura Pachadi",sub:"Sorrel Leaves Pickle",cat:"pickles",best:true,garlic:true,img:"Gongura Pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Tomato Pachadi",sub:"Tomato Pickle",cat:"pickles",best:true,garlic:true,img:"Tomoto Pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Tomato Mamidikaya Pachadi",sub:"Tomato + Mango",cat:"pickles",best:false,garlic:true,img:"Tomoto Mamidikaya pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Mamidikaya Turumu Pachadi",sub:"Grated Mango",cat:"pickles",best:false,garlic:true,img:"Mamidikaya Turumina pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Cauliflower Avakaya Pachadi",sub:"Cauliflower Pickle",cat:"pickles",best:true,garlic:true,img:"cauliflower avakaya pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Dosa Avakaya Pachadi",sub:"Cucumber Pickle",cat:"pickles",best:true,garlic:true,img:"Dosa Avakaya Pachadi.jpg.jpg",prices:{250:160,500:330,1000:649}},
+{name:"Usiri Avakaya Pachadi",sub:"Amla Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Usiri Avakaya pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Pandumirchi Pachadi",sub:"Ripe Chilli Pickle - NEW",cat:"pickles",best:true,garlic:true,img:"Pandumirchi Pachadi.jpg.jpg",prices:{250:190,500:360,1000:699}},
+{name:"Karivepaku Karam Podi",sub:"Curry Leaves Powder",cat:"podis",best:true,garlic:false,img:"Karivepaku karam podi.jpg.jpg",prices:{250:150,500:280,1000:520}},
+{name:"Munagaku Podi",sub:"Moringa Powder",cat:"podis",best:true,garlic:false,img:"Munagaku podi.jpg.jpg",prices:{250:160,500:290,1000:540}},
+{name:"Kandi Podi",sub:"Toor Dal Powder",cat:"podis",best:true,garlic:false,img:"Kandi podi.jpg.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Vellulli Karam Podi",sub:"Garlic Powder",cat:"podis",best:true,garlic:false,img:"Vellulli karam podi.jpg.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Nuvvula Podi",sub:"Sesame Powder",cat:"podis",best:false,garlic:false,img:"Nuvvula podi.jpg.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Pesarapappu Podi",sub:"Moong Dal Powder",cat:"podis",best:false,garlic:false,img:"Pesarapappu padi.jpg.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Putnala Karam Podi",sub:"Roasted Gram Powder",cat:"podis",best:false,garlic:false,img:"Putnala karam podi.jpg.jpg",prices:{250:170,500:320,1000:620}},
+{name:"Palli Putnalu Endukobbari Instant Chutney",sub:"Peanut + Dry Coconut",cat:"podis",best:false,garlic:false,img:"Pallilu potnalu endukoddari instant chutney.jpg.jpg",prices:{250:170,500:320,1000:620}},
 ];
 let cart=[];let orderNum=1024;let selected={};let selectedGarlic={};let orderRef='MF'+Math.floor(100000+Math.random()*900000);
 function showToast(msg){let t=document.getElementById('toast');t.innerText=msg||'Added to Cart';t.style.display='block';setTimeout(()=>t.style.display='none',2000);}
